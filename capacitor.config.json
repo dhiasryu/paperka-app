@@ -3,7 +3,6 @@
   "appName": "Paperka Web",
   "webDir": "www",
   "server": {
-    "url": "https://app.pagescms.org/github/dhiasryu/Paperka/main",
     "allowNavigation": ["app.pagescms.org", "github.com", "*.github.com"]
   }
 }

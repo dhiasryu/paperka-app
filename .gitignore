@@ -1,3 +1,13 @@
 node_modules/
 android/
 ios/
+
+# Berkas tanda tangan: JANGAN PERNAH di-commit (repo ini publik)
+*.jks
+*.keystore
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+signing/
+*-base64.txt

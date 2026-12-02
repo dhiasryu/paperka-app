@@ -2,10 +2,124 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#61816c">
   <title>Paperka CMS</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --text: #1b2420;
+      --muted: #5d6b64;
+      --primary: #61816c;
+      --btn-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111312;
+        --text: #eef2f0;
+        --muted: #9aa9a1;
+        --primary: #7da08a;
+        --btn-text: #0e1411;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(32px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .logo { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { margin: 6px 0 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+    .status { margin: 0; color: var(--muted); font-size: 0.98rem; min-height: 1.5em; }
+    .spinner {
+      width: 22px; height: 22px;
+      border: 3px solid var(--muted);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    .btn {
+      margin-top: 8px;
+      padding: 12px 26px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--btn-text);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    footer { color: var(--muted); font-size: 0.9rem; }
+    footer strong { color: var(--text); font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
-  <p>Memuat Paperka CMS...</p>
+  <main>
+    <img class="logo" src="icon.png" width="96" height="96" alt="">
+    <h1>Paperka CMS</h1>
+    <div class="spinner" id="spinner" role="presentation"></div>
+    <p class="status" id="status" role="status" aria-live="polite">Membuka CMS…</p>
+    <button class="btn" id="open" type="button" hidden>Buka CMS</button>
+  </main>
+
+  <footer>App made by <strong>@Ias_Ryu</strong></footer>
+
+  <script>
+    // Alamat CMS. Domainnya harus ada di "allowNavigation" pada capacitor.config.json
+    var CMS_URL = 'https://app.pagescms.org/github/dhiasryu/Paperka/main';
+    var DELAY_MS = 1800;
+
+    var statusEl = document.getElementById('status');
+    var spinner = document.getElementById('spinner');
+    var openBtn = document.getElementById('open');
+    var timer = null;
+
+    function go() {
+      if (!navigator.onLine) {
+        spinner.hidden = true;
+        statusEl.textContent = 'Tidak ada koneksi internet. Periksa jaringan, lalu coba lagi.';
+        openBtn.textContent = 'Coba lagi';
+        openBtn.hidden = false;
+        return;
+      }
+      openBtn.hidden = true;
+      spinner.hidden = false;
+      statusEl.textContent = 'Membuka CMS…';
+      // replace: layar pembuka ini tidak masuk riwayat, jadi tombol Kembali tidak memunculkannya lagi
+      window.location.replace(CMS_URL);
+    }
+
+    openBtn.addEventListener('click', function () {
+      clearTimeout(timer);
+      go();
+    });
+    window.addEventListener('online', function () {
+      if (!openBtn.hidden) go();
+    });
+
+    timer = setTimeout(go, DELAY_MS);
+  </script>
 </body>
 </html>
