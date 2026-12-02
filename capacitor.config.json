@@ -1,6 +1,6 @@
 {
   "appId": "com.paperka.cms",
-  "appName": "Paperka CMS",
+  "appName": "Paperka Web",
   "webDir": "www",
   "server": {
     "url": "https://app.pagescms.org/github/dhiasryu/Paperka/main",
